@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.CompanyInfoDOMapper">
+  <resultMap id="BaseResultMap" type="com.pojo.CompanyInfoDO">
+    <result column="id" jdbcType="INTEGER" property="id" />
+    <result column="auth_status" jdbcType="INTEGER" property="authStatus" />
+    <result column="type" jdbcType="VARCHAR" property="type" />
+    <result column="role" jdbcType="VARCHAR" property="role" />
+    <result column="company_name" jdbcType="VARCHAR" property="companyName" />
+    <result column="id_card" jdbcType="VARCHAR" property="idCard" />
+    <result column="registered_address" jdbcType="VARCHAR" property="registeredAddress" />
+    <result column="registered_telephone" jdbcType="VARCHAR" property="registeredTelephone" />
+    <result column="organizational_code" jdbcType="VARCHAR" property="organizationalCode" />
+    <result column="identification_number" jdbcType="VARCHAR" property="identificationNumber" />
+    <result column="social_security_registration_number" jdbcType="VARCHAR" property="socialSecurityRegistrationNumber" />
+    <result column="statistical_certificate_number" jdbcType="VARCHAR" property="statisticalCertificateNumber" />
+    <result column="province" jdbcType="VARCHAR" property="province" />
+    <result column="city" jdbcType="VARCHAR" property="city" />
+    <result column="county" jdbcType="VARCHAR" property="county" />
+    <result column="address" jdbcType="VARCHAR" property="address" />
+    <result column="legal_person" jdbcType="VARCHAR" property="legalPerson" />
+    <result column="composition_form" jdbcType="VARCHAR" property="compositionForm" />
+    <result column="registered_capital" jdbcType="VARCHAR" property="registeredCapital" />
+    <result column="start_date" jdbcType="TIMESTAMP" property="startDate" />
+    <result column="end_date" jdbcType="TIMESTAMP" property="endDate" />
+    <result column="company_charge_user" jdbcType="VARCHAR" property="companyChargeUser" />
+    <result column="company_tel" jdbcType="VARCHAR" property="companyTel" />
+    <result column="remarks" jdbcType="VARCHAR" property="remarks" />
+    <result column="auth_role" jdbcType="VARCHAR" property="authRole" />
+    <result column="open_bank" jdbcType="VARCHAR" property="openBank" />
+    <result column="open_account" jdbcType="VARCHAR" property="openAccount" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="parent_id" jdbcType="INTEGER" property="parentId" />
+    <result column="parent_ids" jdbcType="VARCHAR" property="parentIds" />
+    <result column="office_type" jdbcType="INTEGER" property="officeType" />
+    <result column="primary_person" jdbcType="INTEGER" property="primaryPerson" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="longitude" jdbcType="VARCHAR" property="longitude" />
+    <result column="dimension" jdbcType="VARCHAR" property="dimension" />
+    <result column="company_type" jdbcType="INTEGER" property="companyType" />
+    <result column="specific_type" jdbcType="INTEGER" property="specificType" />
+    <result column="office_province" jdbcType="VARCHAR" property="officeProvince" />
+    <result column="office_city" jdbcType="VARCHAR" property="officeCity" />
+    <result column="office_county" jdbcType="VARCHAR" property="officeCounty" />
+    <result column="office_address" jdbcType="VARCHAR" property="officeAddress" />
+    <result column="add_by" jdbcType="VARCHAR" property="addBy" />
+    <result column="add_office" jdbcType="VARCHAR" property="addOffice" />
+    <result column="account_balance" jdbcType="DECIMAL" property="accountBalance" />
+    <result column="credit_line" jdbcType="DECIMAL" property="creditLine" />
+    <result column="credit_balance" jdbcType="DECIMAL" property="creditBalance" />
+    <result column="dept_bussiness_scope" jdbcType="VARCHAR" property="deptBussinessScope" />
+    <result column="is_recommend" jdbcType="INTEGER" property="isRecommend" />
+    <result column="recommend_time" jdbcType="TIMESTAMP" property="recommendTime" />
+    <result column="establish_date" jdbcType="TIMESTAMP" property="establishDate" />
+    <result column="sort" jdbcType="INTEGER" property="sort" />
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.pojo.CompanyInfoDOWithBLOBs">
+    <result column="business_scope" jdbcType="LONGVARCHAR" property="businessScope" />
+    <result column="remark" jdbcType="LONGVARCHAR" property="remark" />
+    <result column="logo" jdbcType="LONGVARCHAR" property="logo" />
+  </resultMap>
+  <sql id="Blob_Column_List">
+    business_scope, remark, logo
+  </sql>
+  <insert id="insert" parameterType="com.pojo.CompanyInfoDOWithBLOBs">
+    insert into company_info (id, auth_status, type, 
+      role, company_name, id_card, 
+      registered_address, registered_telephone, 
+      organizational_code, identification_number, 
+      social_security_registration_number, statistical_certificate_number, 
+      province, city, county, 
+      address, legal_person, composition_form, 
+      registered_capital, start_date, end_date, 
+      company_charge_user, company_tel, remarks, 
+      auth_role, open_bank, open_account, 
+      create_time, parent_id, parent_ids, 
+      office_type, primary_person, update_time, 
+      longitude, dimension, company_type, 
+      specific_type, office_province, office_city, 
+      office_county, office_address, add_by, 
+      add_office, account_balance, credit_line, 
+      credit_balance, dept_bussiness_scope, is_recommend, 
+      recommend_time, establish_date, sort, 
+      business_scope, remark, logo
+      )
+    values (#{id,jdbcType=INTEGER}, #{authStatus,jdbcType=INTEGER}, #{type,jdbcType=VARCHAR}, 
+      #{role,jdbcType=VARCHAR}, #{companyName,jdbcType=VARCHAR}, #{idCard,jdbcType=VARCHAR}, 
+      #{registeredAddress,jdbcType=VARCHAR}, #{registeredTelephone,jdbcType=VARCHAR}, 
+      #{organizationalCode,jdbcType=VARCHAR}, #{identificationNumber,jdbcType=VARCHAR}, 
+      #{socialSecurityRegistrationNumber,jdbcType=VARCHAR}, #{statisticalCertificateNumber,jdbcType=VARCHAR}, 
+      #{province,jdbcType=VARCHAR}, #{city,jdbcType=VARCHAR}, #{county,jdbcType=VARCHAR}, 
+      #{address,jdbcType=VARCHAR}, #{legalPerson,jdbcType=VARCHAR}, #{compositionForm,jdbcType=VARCHAR}, 
+      #{registeredCapital,jdbcType=VARCHAR}, #{startDate,jdbcType=TIMESTAMP}, #{endDate,jdbcType=TIMESTAMP}, 
+      #{companyChargeUser,jdbcType=VARCHAR}, #{companyTel,jdbcType=VARCHAR}, #{remarks,jdbcType=VARCHAR}, 
+      #{authRole,jdbcType=VARCHAR}, #{openBank,jdbcType=VARCHAR}, #{openAccount,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{parentId,jdbcType=INTEGER}, #{parentIds,jdbcType=VARCHAR}, 
+      #{officeType,jdbcType=INTEGER}, #{primaryPerson,jdbcType=INTEGER}, #{updateTime,jdbcType=TIMESTAMP}, 
+      #{longitude,jdbcType=VARCHAR}, #{dimension,jdbcType=VARCHAR}, #{companyType,jdbcType=INTEGER}, 
+      #{specificType,jdbcType=INTEGER}, #{officeProvince,jdbcType=VARCHAR}, #{officeCity,jdbcType=VARCHAR}, 
+      #{officeCounty,jdbcType=VARCHAR}, #{officeAddress,jdbcType=VARCHAR}, #{addBy,jdbcType=VARCHAR}, 
+      #{addOffice,jdbcType=VARCHAR}, #{accountBalance,jdbcType=DECIMAL}, #{creditLine,jdbcType=DECIMAL}, 
+      #{creditBalance,jdbcType=DECIMAL}, #{deptBussinessScope,jdbcType=VARCHAR}, #{isRecommend,jdbcType=INTEGER}, 
+      #{recommendTime,jdbcType=TIMESTAMP}, #{establishDate,jdbcType=TIMESTAMP}, #{sort,jdbcType=INTEGER}, 
+      #{businessScope,jdbcType=LONGVARCHAR}, #{remark,jdbcType=LONGVARCHAR}, #{logo,jdbcType=LONGVARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.pojo.CompanyInfoDOWithBLOBs">
+    insert into company_info
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="authStatus != null">
+        auth_status,
+      </if>
+      <if test="type != null">
+        type,
+      </if>
+      <if test="role != null">
+        role,
+      </if>
+      <if test="companyName != null">
+        company_name,
+      </if>
+      <if test="idCard != null">
+        id_card,
+      </if>
+      <if test="registeredAddress != null">
+        registered_address,
+      </if>
+      <if test="registeredTelephone != null">
+        registered_telephone,
+      </if>
+      <if test="organizationalCode != null">
+        organizational_code,
+      </if>
+      <if test="identificationNumber != null">
+        identification_number,
+      </if>
+      <if test="socialSecurityRegistrationNumber != null">
+        social_security_registration_number,
+      </if>
+      <if test="statisticalCertificateNumber != null">
+        statistical_certificate_number,
+      </if>
+      <if test="province != null">
+        province,
+      </if>
+      <if test="city != null">
+        city,
+      </if>
+      <if test="county != null">
+        county,
+      </if>
+      <if test="address != null">
+        address,
+      </if>
+      <if test="legalPerson != null">
+        legal_person,
+      </if>
+      <if test="compositionForm != null">
+        composition_form,
+      </if>
+      <if test="registeredCapital != null">
+        registered_capital,
+      </if>
+      <if test="startDate != null">
+        start_date,
+      </if>
+      <if test="endDate != null">
+        end_date,
+      </if>
+      <if test="companyChargeUser != null">
+        company_charge_user,
+      </if>
+      <if test="companyTel != null">
+        company_tel,
+      </if>
+      <if test="remarks != null">
+        remarks,
+      </if>
+      <if test="authRole != null">
+        auth_role,
+      </if>
+      <if test="openBank != null">
+        open_bank,
+      </if>
+      <if test="openAccount != null">
+        open_account,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="parentId != null">
+        parent_id,
+      </if>
+      <if test="parentIds != null">
+        parent_ids,
+      </if>
+      <if test="officeType != null">
+        office_type,
+      </if>
+      <if test="primaryPerson != null">
+        primary_person,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="longitude != null">
+        longitude,
+      </if>
+      <if test="dimension != null">
+        dimension,
+      </if>
+      <if test="companyType != null">
+        company_type,
+      </if>
+      <if test="specificType != null">
+        specific_type,
+      </if>
+      <if test="officeProvince != null">
+        office_province,
+      </if>
+      <if test="officeCity != null">
+        office_city,
+      </if>
+      <if test="officeCounty != null">
+        office_county,
+      </if>
+      <if test="officeAddress != null">
+        office_address,
+      </if>
+      <if test="addBy != null">
+        add_by,
+      </if>
+      <if test="addOffice != null">
+        add_office,
+      </if>
+      <if test="accountBalance != null">
+        account_balance,
+      </if>
+      <if test="creditLine != null">
+        credit_line,
+      </if>
+      <if test="creditBalance != null">
+        credit_balance,
+      </if>
+      <if test="deptBussinessScope != null">
+        dept_bussiness_scope,
+      </if>
+      <if test="isRecommend != null">
+        is_recommend,
+      </if>
+      <if test="recommendTime != null">
+        recommend_time,
+      </if>
+      <if test="establishDate != null">
+        establish_date,
+      </if>
+      <if test="sort != null">
+        sort,
+      </if>
+      <if test="businessScope != null">
+        business_scope,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="logo != null">
+        logo,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=INTEGER},
+      </if>
+      <if test="authStatus != null">
+        #{authStatus,jdbcType=INTEGER},
+      </if>
+      <if test="type != null">
+        #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="role != null">
+        #{role,jdbcType=VARCHAR},
+      </if>
+      <if test="companyName != null">
+        #{companyName,jdbcType=VARCHAR},
+      </if>
+      <if test="idCard != null">
+        #{idCard,jdbcType=VARCHAR},
+      </if>
+      <if test="registeredAddress != null">
+        #{registeredAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="registeredTelephone != null">
+        #{registeredTelephone,jdbcType=VARCHAR},
+      </if>
+      <if test="organizationalCode != null">
+        #{organizationalCode,jdbcType=VARCHAR},
+      </if>
+      <if test="identificationNumber != null">
+        #{identificationNumber,jdbcType=VARCHAR},
+      </if>
+      <if test="socialSecurityRegistrationNumber != null">
+        #{socialSecurityRegistrationNumber,jdbcType=VARCHAR},
+      </if>
+      <if test="statisticalCertificateNumber != null">
+        #{statisticalCertificateNumber,jdbcType=VARCHAR},
+      </if>
+      <if test="province != null">
+        #{province,jdbcType=VARCHAR},
+      </if>
+      <if test="city != null">
+        #{city,jdbcType=VARCHAR},
+      </if>
+      <if test="county != null">
+        #{county,jdbcType=VARCHAR},
+      </if>
+      <if test="address != null">
+        #{address,jdbcType=VARCHAR},
+      </if>
+      <if test="legalPerson != null">
+        #{legalPerson,jdbcType=VARCHAR},
+      </if>
+      <if test="compositionForm != null">
+        #{compositionForm,jdbcType=VARCHAR},
+      </if>
+      <if test="registeredCapital != null">
+        #{registeredCapital,jdbcType=VARCHAR},
+      </if>
+      <if test="startDate != null">
+        #{startDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endDate != null">
+        #{endDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="companyChargeUser != null">
+        #{companyChargeUser,jdbcType=VARCHAR},
+      </if>
+      <if test="companyTel != null">
+        #{companyTel,jdbcType=VARCHAR},
+      </if>
+      <if test="remarks != null">
+        #{remarks,jdbcType=VARCHAR},
+      </if>
+      <if test="authRole != null">
+        #{authRole,jdbcType=VARCHAR},
+      </if>
+      <if test="openBank != null">
+        #{openBank,jdbcType=VARCHAR},
+      </if>
+      <if test="openAccount != null">
+        #{openAccount,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="parentId != null">
+        #{parentId,jdbcType=INTEGER},
+      </if>
+      <if test="parentIds != null">
+        #{parentIds,jdbcType=VARCHAR},
+      </if>
+      <if test="officeType != null">
+        #{officeType,jdbcType=INTEGER},
+      </if>
+      <if test="primaryPerson != null">
+        #{primaryPerson,jdbcType=INTEGER},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="longitude != null">
+        #{longitude,jdbcType=VARCHAR},
+      </if>
+      <if test="dimension != null">
+        #{dimension,jdbcType=VARCHAR},
+      </if>
+      <if test="companyType != null">
+        #{companyType,jdbcType=INTEGER},
+      </if>
+      <if test="specificType != null">
+        #{specificType,jdbcType=INTEGER},
+      </if>
+      <if test="officeProvince != null">
+        #{officeProvince,jdbcType=VARCHAR},
+      </if>
+      <if test="officeCity != null">
+        #{officeCity,jdbcType=VARCHAR},
+      </if>
+      <if test="officeCounty != null">
+        #{officeCounty,jdbcType=VARCHAR},
+      </if>
+      <if test="officeAddress != null">
+        #{officeAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="addBy != null">
+        #{addBy,jdbcType=VARCHAR},
+      </if>
+      <if test="addOffice != null">
+        #{addOffice,jdbcType=VARCHAR},
+      </if>
+      <if test="accountBalance != null">
+        #{accountBalance,jdbcType=DECIMAL},
+      </if>
+      <if test="creditLine != null">
+        #{creditLine,jdbcType=DECIMAL},
+      </if>
+      <if test="creditBalance != null">
+        #{creditBalance,jdbcType=DECIMAL},
+      </if>
+      <if test="deptBussinessScope != null">
+        #{deptBussinessScope,jdbcType=VARCHAR},
+      </if>
+      <if test="isRecommend != null">
+        #{isRecommend,jdbcType=INTEGER},
+      </if>
+      <if test="recommendTime != null">
+        #{recommendTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="establishDate != null">
+        #{establishDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="sort != null">
+        #{sort,jdbcType=INTEGER},
+      </if>
+      <if test="businessScope != null">
+        #{businessScope,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="logo != null">
+        #{logo,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+</mapper>
